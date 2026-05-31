@@ -1,0 +1,78 @@
+# ===========================================================================
+# 🚀 NEXORA PAY - CONFIGURATION FILE
+# ===========================================================================
+# Open-Source Payment Management System
+# Licensed & Powered by BlockCode Development
+# 
+# IMPORTANT: DO NOT share this file with anyone! It contains sensitive keys.
+# ===========================================================================
+
+# 🤖 DISCORD BOT CONFIGURATION
+# Token: Get this from https://discord.com/developers/applications > Bot
+Token: "YOUR_DISCORD_BOT_TOKEN_HERE"
+
+# GuildID: The main server where the bot operates (Right-click Server -> Copy ID)
+GuildID: "YOUR_MAIN_SERVER_ID"
+
+# OwnerID: Your personal Discord Account ID (Right-click User -> Copy ID)
+OwnerID: "YOUR_DISCORD_USER_ID"
+
+# 🛡️ ACCESS CONTROL SYSTEM
+Access_Control:
+  Enabled: true
+  Public_Mode: false # Set to true to allow anyone to use the bot without roles
+  Whitelisted_Users: ["YOUR_DISCORD_USER_ID"] 
+  Authorized_Roles: ["YOUR_ADMIN_ROLE_ID"] 
+  Deny_Message: "❌ You don't have the required premium role to use this command."
+
+# 📩 DIRECT MESSAGE PROMOTIONS
+DM_Marketing:
+  Enabled: true
+  Promotional_Message: "🚀 Get premium features and instant LTC/UPI tracking today!"
+  Invite_Link: "https://discord.gg/YOUR_INVITE_LINK"
+
+# 🎮 BOT ACTIVITY / STATUS
+BotActivitySettings:
+  Enabled: true
+  ActivityType: "WATCHING" # WATCHING, PLAYING, COMPETING, LISTENING
+  Status: "ONLINE" # ONLINE, IDLE, DND, INVISIBLE
+  Interval: 30 # Time in seconds between status changes
+  Statuses: # Valid Variables: {total-servers}, {total-users}, {total-channels}
+    - "{total-users} users"
+    - "{total-servers} servers"
+    - "LTC & UPI Payments"
+    - "Powered by Nexora"
+
+# 🗄️ DATABASE CONFIGURATION
+# Support for both MySQL and MongoDB natively. Make sure only ONE runs at a time!
+Database_Type: "mysql" # Choose 'mysql' or 'mongodb'
+
+MySQL:
+  Host: "localhost" # Usually localhost or an IP like panel.yourhost.com
+  Port: 3306 
+  User: "database_user"
+  Password: "database_password"
+  Database: "database_name"
+
+MongoDB:
+  # Connection URI from MongoDB Atlas or local MongoDB instance
+  URI: "mongodb+srv://admin:pass@cluster0.mongodb.net/nexora?retryWrites=true&w=majority"
+
+# 🌍 WEB DASHBOARD SETTINGS
+Dashboard:
+  Port: 25565 # Ensure this port is open/allocated on your host!
+  JWT_Secret: "GENERATE_A_RANDOM_32_CHAR_STRING_HERE"
+  CallbackURL: "http://YOUR_SERVER_IP:25565/api/auth/callback" # Must match Discord Developer Portal OAuth2 exactly
+  ClientID: "YOUR_BOT_CLIENT_ID" # From Developer Portal > OAuth2
+  ClientSecret: "YOUR_BOT_CLIENT_SECRET" # From Developer Portal > OAuth2
+  QR_Logo: "URL_TO_YOUR_LOGO_PNG_OR_SVG"
+
+# 💸 PAYMENT SETTINGS
+UPI_Settings:
+  Enabled: true
+  QR_Size: 300
+
+LTC_Settings:
+  Enabled: true
+  Confirmations: 2 # Minimum blocks required to mark payment successful
+  # Note: LTC Tracking uses public APIs. Please configure rate limits appropriately.
